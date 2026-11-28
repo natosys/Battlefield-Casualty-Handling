@@ -61,6 +61,7 @@ This document is the design record for the replicated experiments reported in th
   - [Priority 1 Triage Share Sweep](#priority-1-triage-share-sweep)
   - [Post-Definitive Intensive Care Share Sweep](#post-definitive-intensive-care-share-sweep)
   - [Forward Evacuation Delay Sweep](#forward-evacuation-delay-sweep)
+  - [Damage Control Rate Sweep](#damage-control-rate-sweep)
   - [High-Intensity Mortality Under Okinawa's Flow and Capacity](#high-intensity-mortality-under-okinawas-flow-and-capacity)
   - [Adequacy Verdict Criteria](#adequacy-verdict-criteria)
   - [Casualty Surge Event Stress Test](#casualty-surge-event-stress-test)
@@ -374,6 +375,7 @@ The matrix sets every experiment beside the others on the six properties a compa
 | Priority 1 triage share sweep | default; `high_intensity` | 360 d | 30 per arm | 4 shares | one control seed, not one casualty stream | closing-window queues and campaign counts, daily queue classification; Student $t$, paired $t$ |
 | Post-definitive intensive care share sweep | default; `high_intensity` | 360 d | 30 per arm | 4 shares | one control seed, not one casualty stream | closing-window queues and occupancy, campaign counts and holding bed-days, daily queue classification; Student $t$, paired $t$ |
 | Forward evacuation delay sweep | default; `high_intensity` | 360 d | 30 per arm | 7 delays | one control seed, not one casualty stream | closing-window queues and campaign counts, daily queue classification; Student $t$, paired $t$ |
+| Damage control rate sweep | default; `high_intensity` | 360 d | 30 per arm | 4 arms | one control seed, not one casualty stream | closing-window queues and campaign counts, daily queue classification; Student $t$, paired $t$ |
 | High-intensity mortality under Okinawa's flow and capacity | `high_intensity` | 360 d; 82 d | 30 per arm; 3 measurements of 50 | 7 arms | one control seed, not one casualty stream; one control seed per measurement | campaign counts and closing-window queues, daily queue classification; pooled per-replication rate; Student $t$, paired $t$ |
 | Treated-cohort mortality at the anchor horizons | default and both profiles | 30 d (Ajax Bay), 82 d (Okinawa) | 3 measurements of 50 | 3 profiles | one control seed per measurement | pooled per-replication rate; Student $t$ |
 | Treated-cohort mortality at the sustained horizon | default and both profiles | 360 d | 3 measurements of 10 | 3 profiles | one control seed per measurement | pooled per-replication rate; Student $t$ |
@@ -894,6 +896,23 @@ Rscript scripts/run_evac_delay_sweep.R --scenario high_intensity --refresh-basel
 ```
 
 Every casualty is held for its drawn delay after R1 treatment and the R1 died-of-wounds check, seizing no vehicle, before the road move to Role 2; battle fatigue casualties wait without risk. The prolonged-care multiplier and everything else are held at their shipped values, so the sweep measures the delay alone. Each replication is reduced inside the forked worker to the triage share sweep's responses and a daily series of the R2B theatres, holding beds and reception overflow and of the R2E theatres, intensive care, holding beds and the overflow behind them, with the casualties held forward, those who died while held, the mean delay drawn and the PMV ambulance fleet's utilisation over the campaign. The time to first incision is measured from arrival and so carries the delay. Each pool's daily series is classified by the late-half fit of [Classifying Stability](#classifying-stability). The arms are paired on one control seed each, and with the delay on each casualty draws its delay and the wait moves every later event, so the arms do not share a casualty stream and the pairing removes only the variance the shared parent seed carries. Each finished replication is saved under `outputs/checkpoints/` (untracked), so an interrupted run resumes at the replication in flight. `tests/checks/check_evac_delay_sweep.R` asserts the protocol against these markers, that no casualty boards an ambulance before its wait ends, and that the arm without a delay equals the triage share sweep's shipped arm replication by replication. The tracked evidence set is `data/evac_delay/`.
+
+### Damage Control Rate Sweep
+
+<!-- DCS_RATE replications=30 -->
+<!-- DCS_RATE days=360 -->
+<!-- DCS_RATE seed=42 -->
+<!-- DCS_RATE window_days=90 -->
+<!-- DCS_RATE baseline=Shipped -->
+<!-- DCS_RATE scales=0.0;0.5;1.0;all -->
+Thirty replications of 360 simulated days at each of four damage control settings, at control seed 42, under the shipped default configuration and again under the `high_intensity` profile. Three arms multiply every priority's damage control rate by zero (single-stage surgery only), a half (about the civilian share the shipped rates are anchored on) and one (shipped), holding the ratio across priorities at its shipped value so that the arms differ in scale rather than shape; the fourth sets every rate to one (all damage control). The rates are set on the described configuration by `set_dcs_scale()`, which caps a scaled rate at one and fails where a rate cannot be found or the scale is not a number of at least zero rather than returning the configuration unchanged. A rate of zero or one takes no random draw, so the single-stage and all damage control arms differ from a staged arm in the operations performed rather than in the draws that decide them. Invoked as:
+
+```
+Rscript scripts/run_dcs_rate_sweep.R --refresh-baseline
+Rscript scripts/run_dcs_rate_sweep.R --scenario high_intensity --refresh-baseline
+```
+
+The died-of-wounds model and everything else are held at their shipped values, and any operation moves a casualty into the same post-operative care state, so the sweep measures the theatre and intensive care demand the pathway creates and its consequences. Each replication is reduced inside the forked worker to the triage share sweep's responses and daily series of the R2E theatres, intensive care, holding beds and the overflow behind them, with the realised damage control share and the R2E second operations. Each pool's daily series is classified by the late-half fit of [Classifying Stability](#classifying-stability). The arms are paired on one control seed each, and a scaled rate draws a pathway for every operated casualty, so the arms do not share a casualty stream and the pairing removes only the variance the shared parent seed carries. Each finished replication is saved under `outputs/checkpoints/` (untracked), so an interrupted run resumes at the replication in flight. `tests/checks/check_dcs_rate_sweep.R` asserts the protocol against these markers, that each arm sets the rates it names and nothing else, that the realised share follows the rates, and that the shipped arm equals the triage share sweep's shipped arm replication by replication. The tracked evidence set is `data/dcs_rate/`.
 
 ### High-Intensity Mortality Under Okinawa's Flow and Capacity
 

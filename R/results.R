@@ -1765,6 +1765,92 @@ build_okinawa_flow_paired <- function(data_dir) {
               vapply(keep, `[[`, character(1), 1L)), rows)
 }
 
+#' Arms of the damage control rate sweep, in ascending order of the rate
+#'
+#' @details Written out rather than read from R/dcs_rate_sweep.R so that this
+#'   file stays base R and independent of the model;
+#'   `tests/checks/check_dcs_rate_sweep.R` holds the two lists equal through the
+#'   evidence it reads.
+DCS_RATE_ARM_ORDER <- c("Single-stage only", "Half the shipped rates", "Shipped",
+                        "All damage control")
+
+#' Responses of the damage control rate sweep's table, as label, response,
+#' decimal places and scale
+DCS_RATE_ROWS <- list(
+  list("Damage control share (%)", "dcs_share", 1L, 100),
+  list("R2E first surgeries", "r2e_first_surgeries", 1L, 1),
+  list("R2E second surgeries", "r2e_second_surgeries", 1L, 1),
+  list("Died of wounds", "total_dow", 2L, 1),
+  list("Treated-cohort died-of-wounds rate (%)", "treated_dow_rate", 3L, 100),
+  list("Time to first incision (hours)", "first_incision_hours", 2L, 1),
+  list("R2E theatre mean queue", "theatre_mean_queue", 2L, 1),
+  list("R2E post-operative overflow census", "overflow_r2e_post_op", 2L, 1),
+  list("R2E holding mean queue", "hold_mean_queue", 2L, 1),
+  list("R2E ICU occupancy (%)", "icu_occupancy", 1L, 100),
+  list("Returns to duty", "total_rtd", 1L, 1)
+)
+
+#' Pools whose classification the damage control rate sweep's table prints
+DCS_RATE_STABILITY_ROWS <- c(
+  "R2E theatre queue, late-half classification" = "R2E operating theatres",
+  "R2E post-operative overflow, late-half classification" = "R2E post-operative overflow",
+  "R2E holding queue, late-half classification" = "R2E holding beds"
+)
+
+#' Damage control rate sweep table: each response and each pool's classification, by arm
+#'
+#' @param data_dir The data directory.
+#' @param suffix Scenario suffix of the evidence files, `""` for the shipped
+#'   configuration or `"_high_intensity"` for the high-intensity set.
+#' @return The table lines, one column per arm in ascending order of the rate.
+build_dcs_rate <- function(data_dir, suffix = "") {
+  d <- res_read(res_file("dcs_rate/dcs_rate_sweep_summary", suffix), data_dir)
+  st <- res_read(res_file("dcs_rate/dcs_rate_sweep_stability", suffix), data_dir)
+  arms <- DCS_RATE_ARM_ORDER
+  rows <- c(
+    lapply(DCS_RATE_ROWS, function(r) {
+      c(r[[1]], vapply(arms, function(a) {
+        x <- d[d$arm == a & d$response == r[[2]], ]
+        if (nrow(x) != 1L) stop(sprintf("expected one '%s' row for arm '%s', found %d", r[[2]],
+                                        a, nrow(x)), call. = FALSE)
+        res_ci(x$mean, x$ci_lower, x$ci_upper, dp = r[[3]], scale = r[[4]], floor0 = TRUE)
+      }, character(1)))
+    }),
+    lapply(seq_along(DCS_RATE_STABILITY_ROWS), function(i) {
+      pool <- DCS_RATE_STABILITY_ROWS[[i]]
+      c(names(DCS_RATE_STABILITY_ROWS)[i], vapply(arms, function(a) {
+        r <- st[st$arm == a & st$pool == pool, ]
+        if (nrow(r) != 1L) stop(sprintf("expected one stability row for arm '%s', pool '%s'",
+                                        a, pool), call. = FALSE)
+        res_stability_cell(r)
+      }, character(1)))
+    })
+  )
+  res_table(c("Response", ifelse(arms == "Shipped", "Shipped rates", arms)), rows)
+}
+
+#' Damage control rate sweep table of paired differences against the shipped rates
+#'
+#' @param data_dir The data directory.
+#' @param suffix Scenario suffix of the evidence files.
+#' @return The table lines, one column per arm other than the shipped one.
+build_dcs_rate_paired <- function(data_dir, suffix = "") {
+  d <- res_read(res_file("dcs_rate/dcs_rate_sweep_paired", suffix), data_dir)
+  arms <- setdiff(DCS_RATE_ARM_ORDER, "Shipped")
+  keep <- DCS_RATE_ROWS[vapply(DCS_RATE_ROWS, function(r) r[[2]] %in% d$response, logical(1))]
+  rows <- lapply(keep, function(r) {
+    c(r[[1]], vapply(arms, function(a) {
+      x <- d[d$to == a & d$response == r[[2]], ]
+      if (nrow(x) != 1L) stop(sprintf("expected one '%s' paired row for arm '%s', found %d",
+                                      r[[2]], a, nrow(x)), call. = FALSE)
+      paste0(sprintf("%s [%s, %s]", res_num(x$difference * r[[4]], r[[3]], plus = TRUE),
+                     res_num(x$ci_lower * r[[4]], r[[3]], plus = TRUE),
+                     res_num(x$ci_upper * r[[4]], r[[3]], plus = TRUE)), res_holm_mark(x))
+    }, character(1)))
+  })
+  res_table(c("Paired difference against the shipped rates", arms), rows)
+}
+
 #' The two R2B holding sweep tables
 #'
 #' @param data_dir The data directory.
@@ -4392,6 +4478,10 @@ RESULTS_TABLES <- list(
   evac_delay_paired_high = function(dd) build_evac_delay_paired(dd, "_high_intensity"),
   okinawa_flow = build_okinawa_flow,
   okinawa_flow_paired = build_okinawa_flow_paired,
+  dcs_rate = build_dcs_rate,
+  dcs_rate_high = function(dd) build_dcs_rate(dd, "_high_intensity"),
+  dcs_rate_paired = build_dcs_rate_paired,
+  dcs_rate_paired_high = function(dd) build_dcs_rate_paired(dd, "_high_intensity"),
   policy_establishment_high = build_policy_establishment_high,
   policy_establishment_high_stability = build_policy_establishment_high_stability,
   policy_establishment_high_paired = build_policy_establishment_high_paired,

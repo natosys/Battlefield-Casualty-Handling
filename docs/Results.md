@@ -56,6 +56,7 @@ The measurements record where queues form at each intensity and which responses 
   - [R2E Intensive Care Bed Establishment](#r2e-intensive-care-bed-establishment)
   - [Priority 1 Triage Share](#priority-1-triage-share)
   - [Post-Definitive Intensive Care Share](#post-definitive-intensive-care-share)
+  - [Damage Control Rate](#damage-control-rate)
   - [Forward Evacuation Delay](#forward-evacuation-delay)
 - [National Support Base and Strategic Airlift](#national-support-base-and-strategic-airlift)
 - [Critical-Care Places per Sortie](#critical-care-places-per-sortie)
@@ -1619,6 +1620,24 @@ At high intensity the same four arms were run under the `high_intensity` profile
 <!-- /GEN -->
 
 At high intensity R2E intensive care occupancy was <!-- GEN cell:post_definitive_high|R2E ICU occupancy (%)|ICU share 100% (shipped)|mean -->97.6<!-- /GEN -->% at the shipped share and <!-- GEN cell:post_definitive_high|R2E ICU occupancy (%)|ICU share 25%|mean -->95.8<!-- /GEN -->% at a share of a quarter, and post-definitive intensive care access rose from <!-- GEN cell:post_definitive_high|Post-definitive ICU access (%)|ICU share 100% (shipped)|mean -->11.1<!-- /GEN -->% to <!-- GEN cell:post_definitive_high|Post-definitive ICU access (%)|ICU share 25%|mean -->16.6<!-- /GEN -->%. Of the <!-- GEN cell:post_definitive_high|Post-definitive ward recoveries|ICU share 25%|mean -->3614.2<!-- /GEN --> ward recoveries at a share of a quarter, <!-- GEN cell:post_definitive_high|Ward recoveries in overflow|ICU share 25%|mean -->3596.1<!-- /GEN --> were taken in overflow, the holding beds being <!-- GEN cell:post_definitive_high|R2E holding occupancy (%)|ICU share 25%|mean -->100.0<!-- /GEN -->% occupied. Lowering the share to a quarter changed deaths of wounds by <!-- GEN cell:post_definitive_paired_high|Died of wounds|ICU share 25%|full -->−23.80 [−182.28, +134.68]<!-- /GEN --> and returns to duty by <!-- GEN cell:post_definitive_paired_high|Returns to duty|ICU share 25%|full -->+8.5 [−48.1, +65.1]<!-- /GEN -->, and the staging overflow was classified <!-- GEN cell:post_definitive_high|R2E staging overflow, late-half classification|ICU share 25%|full -->**drifting, +4.9%/block**, 129.3 to 1,467.4<!-- /GEN --> at that share.
+
+### Damage Control Rate
+
+**Question.** How do R2E surgical and intensive care load, and the outcomes they bear on, change when the damage control rates by priority are scaled from zero to all damage control around their shipped values? `[default and high_intensity, rates scaled by zero, a half and one, and all damage control · 360 d · 30 replications · paired, closing 90 d]`
+
+Each arm multiplies the three damage control rates by one factor, the ratio across priorities held at its shipped value, or sets every rate to one. A casualty assigned damage control takes an abbreviated operation, a stabilisation period, a second R2E operation for the definitive repair and intensive care after it; a casualty assigned single-stage surgery takes one operation. The damage control share is that of the casualties assigned a surgical pathway who were assigned damage control. The first table is the shipped configuration and the third the `high_intensity` profile, each followed by its paired differences.
+
+<!-- GEN dcs_rate -->
+<!-- /GEN -->
+
+<!-- GEN dcs_rate_paired -->
+<!-- /GEN -->
+
+<!-- GEN dcs_rate_high -->
+<!-- /GEN -->
+
+<!-- GEN dcs_rate_paired_high -->
+<!-- /GEN -->
 
 ### Forward Evacuation Delay
 

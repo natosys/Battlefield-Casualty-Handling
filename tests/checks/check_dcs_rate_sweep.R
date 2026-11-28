@@ -204,8 +204,9 @@ read_sweep <- function(stem, suffix, dir = EVIDENCE_DIR) {
 #' @param response Response name.
 #' @return A numeric vector, one mean per arm.
 arm_means <- function(rows, response) {
-  vapply(DCS_RATE_SWEEP_ARMS$arm, function(a) mean(rows[[response]][rows$arm == a],
-                                                    na.rm = TRUE), numeric(1))
+  vapply(DCS_RATE_SWEEP_ARMS$arm, function(a) {
+    mean(rows[[response]][rows$arm == a], na.rm = TRUE)
+  }, numeric(1))
 }
 
 for (label in names(SUFFIXES)) {

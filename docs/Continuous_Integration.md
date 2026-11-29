@@ -382,6 +382,7 @@ seconds.
 | `check_console_bindings.R` | fast | 20 s | no console panel reads another panel's local |
 | `check_container_pin.R` | fast | 1 s | the Dev Container and CI run the same pinned image |
 | `check_convalescence_invariance.R` | fast | 49 s | convalescence follows the casualty, not the facility |
+| `check_dcs_rate_sweep.R` | fast | 13 s | the damage control rate sweep sets the rates it names, and its protocol, evidence and published section agree |
 | `check_definitive_repair_release.R` | fast | 150 s | release to strategic evacuation with the definitive repair outstanding |
 | `check_dow_calibration.R` | slow | 2702 s | died-of-wounds rate against its campaign's anchor |
 | `check_dow_fitter.R` | fast | 6 s | the died-of-wounds fitter recovers a known value, and the documented calibration table is the shipped one |

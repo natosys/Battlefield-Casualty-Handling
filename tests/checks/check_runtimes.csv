@@ -26,6 +26,7 @@ check_config_restore.R,18
 check_console_bindings.R,20
 check_container_pin.R,1
 check_convalescence_invariance.R,49
+check_dcs_rate_sweep.R,13
 check_definitive_repair_release.R,150
 check_dow_calibration.R,2702
 check_dow_fitter.R,6

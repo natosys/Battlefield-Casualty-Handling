@@ -56,6 +56,7 @@ The measurements record where queues form at each intensity and which responses 
   - [R2E Intensive Care Bed Establishment](#r2e-intensive-care-bed-establishment)
   - [Priority 1 Triage Share](#priority-1-triage-share)
   - [Post-Definitive Intensive Care Share](#post-definitive-intensive-care-share)
+  - [Damage Control Rate](#damage-control-rate)
   - [Forward Evacuation Delay](#forward-evacuation-delay)
 - [National Support Base and Strategic Airlift](#national-support-base-and-strategic-airlift)
 - [Critical-Care Places per Sortie](#critical-care-places-per-sortie)
@@ -1619,6 +1620,82 @@ At high intensity the same four arms were run under the `high_intensity` profile
 <!-- /GEN -->
 
 At high intensity R2E intensive care occupancy was <!-- GEN cell:post_definitive_high|R2E ICU occupancy (%)|ICU share 100% (shipped)|mean -->97.6<!-- /GEN -->% at the shipped share and <!-- GEN cell:post_definitive_high|R2E ICU occupancy (%)|ICU share 25%|mean -->95.8<!-- /GEN -->% at a share of a quarter, and post-definitive intensive care access rose from <!-- GEN cell:post_definitive_high|Post-definitive ICU access (%)|ICU share 100% (shipped)|mean -->11.1<!-- /GEN -->% to <!-- GEN cell:post_definitive_high|Post-definitive ICU access (%)|ICU share 25%|mean -->16.6<!-- /GEN -->%. Of the <!-- GEN cell:post_definitive_high|Post-definitive ward recoveries|ICU share 25%|mean -->3614.2<!-- /GEN --> ward recoveries at a share of a quarter, <!-- GEN cell:post_definitive_high|Ward recoveries in overflow|ICU share 25%|mean -->3596.1<!-- /GEN --> were taken in overflow, the holding beds being <!-- GEN cell:post_definitive_high|R2E holding occupancy (%)|ICU share 25%|mean -->100.0<!-- /GEN -->% occupied. Lowering the share to a quarter changed deaths of wounds by <!-- GEN cell:post_definitive_paired_high|Died of wounds|ICU share 25%|full -->−23.80 [−182.28, +134.68]<!-- /GEN --> and returns to duty by <!-- GEN cell:post_definitive_paired_high|Returns to duty|ICU share 25%|full -->+8.5 [−48.1, +65.1]<!-- /GEN -->, and the staging overflow was classified <!-- GEN cell:post_definitive_high|R2E staging overflow, late-half classification|ICU share 25%|full -->**drifting, +4.9%/block**, 129.3 to 1,467.4<!-- /GEN --> at that share.
+
+### Damage Control Rate
+
+**Question.** How do R2E surgical and intensive care load, and the outcomes they bear on, change when the damage control rates by priority are scaled from zero to all damage control around their shipped values? `[default and high_intensity, rates scaled by zero, a half and one, and all damage control · 360 d · 30 replications · paired, closing 90 d]`
+
+Each arm multiplies the three damage control rates by one factor, the ratio across priorities held at its shipped value, or sets every rate to one. A casualty assigned damage control takes an abbreviated operation, a stabilisation period, a second R2E operation for the definitive repair and intensive care after it; a casualty assigned single-stage surgery takes one operation. The damage control share is that of the casualties assigned a surgical pathway who were assigned damage control. The first table is the shipped configuration and the third the `high_intensity` profile, each followed by its paired differences.
+
+<!-- GEN dcs_rate -->
+| Response | Single-stage only | Half the shipped rates | Shipped rates | All damage control |
+|---|---|---|---|---|
+| Damage control share (%) | 0.0 [0.0, 0.0] | 21.2 [20.9, 21.5] | 42.0 [41.7, 42.4] | 100.0 [100.0, 100.0] |
+| R2E first surgeries | 1454.9 [1411.0, 1498.8] | 1671.7 [1627.2, 1716.2] | 1829.5 [1788.8, 1870.1] | 2329.9 [2275.9, 2383.9] |
+| R2E second surgeries | 0.0 [0.0, 0.0] | 255.5 [248.7, 262.2] | 483.5 [474.4, 492.6] | 998.9 [986.0, 1011.9] |
+| Died of wounds | 19.33 [16.08, 22.59] | 20.93 [18.93, 22.94] | 21.67 [17.68, 25.65] | 26.80 [24.22, 29.38] |
+| Treated-cohort died-of-wounds rate (%) | 0.462 [0.386, 0.537] | 0.492 [0.447, 0.537] | 0.526 [0.429, 0.622] | 0.646 [0.584, 0.708] |
+| Time to first incision (hours) | 6.35 [5.41, 7.30] | 6.71 [6.16, 7.27] | 7.21 [6.13, 8.30] | 8.23 [7.37, 9.09] |
+| R2E theatre mean queue | 0.47 [0.32, 0.63] | 0.86 [0.56, 1.17] | 0.66 [0.44, 0.88] | 1.43 [0.98, 1.88] |
+| R2E post-operative overflow census | 3.90 [3.56, 4.25] | 4.93 [4.63, 5.23] | 5.57 [5.18, 5.96] | 8.00 [7.59, 8.41] |
+| R2E holding mean queue | 23.73 [21.96, 25.49] | 24.02 [22.48, 25.55] | 23.05 [21.41, 24.69] | 24.64 [23.33, 25.96] |
+| R2E ICU occupancy (%) | 78.0 [77.0, 79.1] | 83.4 [82.5, 84.4] | 86.9 [86.1, 87.7] | 92.5 [92.0, 93.0] |
+| Returns to duty | 2047.1 [2010.2, 2084.0] | 2076.3 [2041.2, 2111.3] | 2029.9 [2001.0, 2058.8] | 2014.3 [1978.1, 2050.5] |
+| R2E theatre queue, late-half classification | converged at 0.46 | converged at 0.79 | converged at 0.85 | converged at 1.37 |
+| R2E post-operative overflow, late-half classification | converged at 3.79 | converged at 4.95 | converged at 5.58 | converged at 7.82 |
+| R2E holding queue, late-half classification | converged at 23.6 | converged at 24.7 | converged at 23.1 | converged at 23.7 |
+<!-- /GEN -->
+
+<!-- GEN dcs_rate_paired -->
+| Paired difference against the shipped rates | Single-stage only | Half the shipped rates | All damage control |
+|---|---|---|---|
+| Damage control share (%) | −42.0 [−42.4, −41.7] | −20.8 [−21.2, −20.5] | +58.0 [+57.6, +58.3] |
+| R2E second surgeries | −483.5 [−492.6, −474.4] | −228.0 [−239.9, −216.2] | +515.4 [+501.9, +529.0] |
+| Died of wounds | −2.33 [−7.47, +2.80] | −0.73 [−4.71, +3.25] | +5.13 [+0.88, +9.38]† |
+| Treated-cohort died-of-wounds rate (%) | −0.064 [−0.181, +0.054] | −0.033 [−0.130, +0.063] | +0.121 [+0.020, +0.222]† |
+| Time to first incision (hours) | −0.86 [−2.38, +0.67] | −0.50 [−1.51, +0.52] | +1.02 [−0.39, +2.42] |
+| R2E theatre mean queue | −0.19 [−0.43, +0.05] | +0.20 [−0.22, +0.62] | +0.77 [+0.27, +1.27]† |
+| R2E post-operative overflow census | −1.66 [−2.18, −1.14] | −0.64 [−1.18, −0.09]† | +2.43 [+1.80, +3.06] |
+| R2E holding mean queue | +0.68 [−1.40, +2.75] | +0.97 [−1.34, +3.28] | +1.59 [−0.75, +3.93] |
+| R2E ICU occupancy (%) | −8.8 [−10.2, −7.5] | −3.4 [−4.7, −2.2] | +5.6 [+4.6, +6.6] |
+| Returns to duty | +17.2 [−20.1, +54.5] | +46.4 [+4.5, +88.2]† | −15.6 [−61.3, +30.1] |
+<!-- /GEN -->
+
+<!-- GEN dcs_rate_high -->
+| Response | Single-stage only | Half the shipped rates | Shipped rates | All damage control |
+|---|---|---|---|---|
+| Damage control share (%) | 0.0 [0.0, 0.0] | 21.4 [21.2, 21.6] | 42.8 [42.6, 43.0] | 100.0 [100.0, 100.0] |
+| R2E first surgeries | 5613.7 [5533.5, 5694.0] | 5962.6 [5883.9, 6041.3] | 6221.5 [6138.6, 6304.3] | 6540.7 [6523.1, 6558.2] |
+| R2E second surgeries | 0.0 [0.0, 0.0] | 133.9 [116.4, 151.4] | 129.8 [99.5, 160.1] | 20.6 [11.4, 29.9] |
+| Died of wounds | 274.30 [233.13, 315.47] | 383.93 [342.91, 424.96] | 637.23 [523.53, 750.93] | 1673.23 [1549.11, 1797.35] |
+| Treated-cohort died-of-wounds rate (%) | 2.655 [2.288, 3.021] | 3.755 [3.387, 4.122] | 6.279 [5.224, 7.334] | 16.696 [15.591, 17.800] |
+| Time to first incision (hours) | 33.77 [27.84, 39.69] | 47.87 [41.65, 54.09] | 89.45 [69.24, 109.67] | 356.71 [317.42, 396.00] |
+| R2E theatre mean queue | 29.01 [18.68, 39.34] | 39.28 [26.72, 51.85] | 100.45 [68.73, 132.18] | 740.96 [653.74, 828.18] |
+| R2E post-operative overflow census | 18.58 [18.19, 18.98] | 19.68 [19.37, 20.00] | 19.62 [19.25, 20.00] | 18.99 [18.87, 19.11] |
+| R2E holding mean queue | 59.16 [57.62, 60.71] | 56.08 [54.46, 57.69] | 54.37 [52.11, 56.63] | 38.76 [37.53, 39.99] |
+| R2E ICU occupancy (%) | 96.0 [95.8, 96.3] | 97.0 [96.9, 97.2] | 97.6 [97.5, 97.7] | 98.4 [98.4, 98.5] |
+| Returns to duty | 5038.8 [4964.2, 5113.4] | 4756.0 [4699.0, 4813.0] | 4254.5 [4208.7, 4300.3] | 2787.5 [2759.0, 2816.1] |
+| R2E theatre queue, late-half classification | converged at 27.2 | converged at 41.0 | converged at 97.9 | **drifting, +11.9%/block**, 49.9 to 786.6 |
+| R2E post-operative overflow, late-half classification | converged at 18.7 | converged at 19.7 | converged at 19.7 | converged at 19.1 |
+| R2E holding queue, late-half classification | converged at 59.2 | converged at 56.7 | converged at 53.1 | converged at 38.6 |
+<!-- /GEN -->
+
+<!-- GEN dcs_rate_paired_high -->
+| Paired difference against the shipped rates | Single-stage only | Half the shipped rates | All damage control |
+|---|---|---|---|
+| Damage control share (%) | −42.8 [−43.0, −42.6] | −21.4 [−21.7, −21.1] | +57.2 [+57.0, +57.4] |
+| R2E second surgeries | −129.8 [−160.1, −99.5] | +4.1 [−31.1, +39.2] | −109.2 [−140.1, −78.3] |
+| Died of wounds | −362.93 [−489.75, −236.12] | −253.30 [−379.45, −127.15] | +1036.00 [+861.03, +1210.97] |
+| Treated-cohort died-of-wounds rate (%) | −3.625 [−4.799, −2.450] | −2.525 [−3.685, −1.364] | +10.416 [+8.845, +11.988] |
+| Time to first incision (hours) | −55.69 [−77.71, −33.66] | −41.58 [−63.67, −19.50] | +267.25 [+222.58, +311.92] |
+| R2E theatre mean queue | −71.45 [−107.17, −35.73] | −61.17 [−98.11, −24.23] | +640.51 [+542.73, +738.28] |
+| R2E post-operative overflow census | −1.04 [−1.53, −0.55] | +0.06 [−0.47, +0.60] | −0.63 [−1.03, −0.24] |
+| R2E holding mean queue | +4.79 [+2.39, +7.19] | +1.71 [−0.64, +4.05] | −15.61 [−18.02, −13.20] |
+| R2E ICU occupancy (%) | −1.5 [−1.8, −1.3] | −0.5 [−0.7, −0.4] | +0.9 [+0.8, +0.9] |
+| Returns to duty | +784.3 [+699.7, +868.9] | +501.5 [+436.5, +566.6] | −1467.0 [−1521.6, −1412.3] |
+<!-- /GEN -->
+
+Under the shipped configuration the treated-cohort rate, in per cent, was <!-- GEN cell:dcs_rate|Treated-cohort died-of-wounds rate (%)|Single-stage only|full -->0.462 [0.386, 0.537]<!-- /GEN --> with single-stage surgery only, <!-- GEN cell:dcs_rate|Treated-cohort died-of-wounds rate (%)|Shipped rates|full -->0.526 [0.429, 0.622]<!-- /GEN --> at the shipped rates and <!-- GEN cell:dcs_rate|Treated-cohort died-of-wounds rate (%)|All damage control|full -->0.646 [0.584, 0.708]<!-- /GEN --> with all damage control, with R2E intensive care occupancy of <!-- GEN cell:dcs_rate|R2E ICU occupancy (%)|Single-stage only|full -->78.0 [77.0, 79.1]<!-- /GEN -->, <!-- GEN cell:dcs_rate|R2E ICU occupancy (%)|Shipped rates|full -->86.9 [86.1, 87.7]<!-- /GEN --> and <!-- GEN cell:dcs_rate|R2E ICU occupancy (%)|All damage control|full -->92.5 [92.0, 93.0]<!-- /GEN --> per cent. At high intensity the rate was <!-- GEN cell:dcs_rate_high|Treated-cohort died-of-wounds rate (%)|Single-stage only|full -->2.655 [2.288, 3.021]<!-- /GEN -->, <!-- GEN cell:dcs_rate_high|Treated-cohort died-of-wounds rate (%)|Half the shipped rates|full -->3.755 [3.387, 4.122]<!-- /GEN -->, <!-- GEN cell:dcs_rate_high|Treated-cohort died-of-wounds rate (%)|Shipped rates|full -->6.279 [5.224, 7.334]<!-- /GEN --> and <!-- GEN cell:dcs_rate_high|Treated-cohort died-of-wounds rate (%)|All damage control|full -->16.696 [15.591, 17.800]<!-- /GEN --> across the four arms, the R2E theatre queue was classified <!-- GEN cell:dcs_rate_high|R2E theatre queue, late-half classification|Single-stage only|full -->converged at 27.2<!-- /GEN --> with single-stage surgery only and <!-- GEN cell:dcs_rate_high|R2E theatre queue, late-half classification|All damage control|full -->**drifting, +11.9%/block**, 49.9 to 786.6<!-- /GEN --> with all damage control, and the paired difference in returns to duty with single-stage surgery only was <!-- GEN cell:dcs_rate_paired_high|Returns to duty|Single-stage only|full -->+784.3 [+699.7, +868.9]<!-- /GEN -->.
 
 ### Forward Evacuation Delay
 
